@@ -33,7 +33,10 @@ function TodosWrapper() {
     }
 
     const toggleComplete = (id: string) => {
-        // Codes
+        setTodos(todos.map((todo) => 
+            todo.id === id ? {...todo, completed: !todo.completed} : todo
+        ))
+        return true
     }
   return (
      <div className="TodoWrapper">

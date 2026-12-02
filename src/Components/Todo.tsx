@@ -6,14 +6,14 @@ import { faTrashAlt } from '@fortawesome/free-regular-svg-icons';
 type TodoProps = {
     todo: TodoType;
     deleteTodo: (id: string) => boolean;
-    toggleComplete: (id: string) => void;
+    toggleComplete: (id: string) => boolean;
 };
 
 
 function Todo({todo, deleteTodo, toggleComplete}: TodoProps) {
   return (
       <div className="Todo">
-        <p
+        <p onClick={() => toggleComplete(todo.id)}
           className={`${todo.completed ? 'completed' : ''}`} // or completed className
         >
            {todo.title}
