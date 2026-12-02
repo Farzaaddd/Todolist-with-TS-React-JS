@@ -14,7 +14,20 @@ function TodosWrapper() {
     }
 
     const deleteTodo = (id: string) => {
-        setTodos(todos.filter((todo) => todo.id !== id));
+           swal({
+            title: "Are you sure?",
+            text: "Once deleted, you will not be able to recover this task!",
+            icon: "warning",
+            buttons: ["Cancel", "Delete"],
+        }).then(result => {
+            if (result) {
+            setTodos(todos.filter((todo) => todo.id !== id));
+            swal("Task has been deleted!", {
+                  title: "Successfully Deleted",   
+                  icon: "success",     
+            })
+        }
+        })
 
         return true
     }
